@@ -10,6 +10,6 @@
         {
             Dato = dato;
             Siguiente = null;
-        }
+        } 
     }
 }
