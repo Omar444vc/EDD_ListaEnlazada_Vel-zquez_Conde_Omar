@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Text;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace ListaEnlazada.Logica
 {
@@ -175,14 +176,13 @@ namespace ListaEnlazada.Logica
 
             return resultado.ToString();
         }
-
-        //Funcion para par
+        //Funcion para calcular pares
         public bool EsPar(int num)
         {
             return num % 2 == 0;
         }
 
-        //Función para primo 
+        //Función para calcular primos
         private bool EsPrimo(int numero)
         {
             if (numero < 2)
@@ -198,7 +198,7 @@ namespace ListaEnlazada.Logica
         }
 
 
-        //Metodo para pares
+        //Método 7 para obtener pares
 
         public MiListaEnlazada ObtenerPares()
         {
@@ -219,7 +219,7 @@ namespace ListaEnlazada.Logica
             return listaPares;
         }
 
-        //metodo para primos 
+        //Método 8 para obtener primos
         public MiListaEnlazada ObtenerPrimos()
         {
             MiListaEnlazada listaPrimos = new MiListaEnlazada();
@@ -238,8 +238,7 @@ namespace ListaEnlazada.Logica
 
             return listaPrimos;
         }
-
-        //Busqueda Secuencial
+        //Método 9 para buscar un elemento de manera secuencial
         public int BusquedaSecuencial(int dato)
         {
             Nodo actual = _inicio;
@@ -260,7 +259,7 @@ namespace ListaEnlazada.Logica
         }
 
 
-        //Busqueda Secuencial Mejorada 
+        //Método 10 para buscar un elemento de manera secuencial mejorada
         public int BusquedaSecuencialMejorada(int dato, out long comparaciones)
         {
             Nodo actual = _inicio;
@@ -284,7 +283,7 @@ namespace ListaEnlazada.Logica
             return -1;
         }
 
-        //Buscar todos 
+        //Método 11 para buscar todos los elementos
         public MiListaEnlazada BuscarTodos(int dato)
         {
             MiListaEnlazada posiciones = new MiListaEnlazada();
@@ -302,8 +301,101 @@ namespace ListaEnlazada.Logica
                 actual = actual.Siguiente;
                 posicion++;
             }
-
             return posiciones;
+        }
+        // Método 12 ordenamiento por burbuja
+        public void OrdenamientoBurbuja()
+        {
+            if (EstaVacia || _tope == 1)
+                return;
+            bool intercambio;
+            do
+            {
+                intercambio = false;
+                Nodo actual = _inicio;
+                while (actual.Siguiente != null)
+                {
+                    if (actual.Dato > actual.Siguiente.Dato)
+                    {
+                        int temp = actual.Dato;
+                        actual.Dato = actual.Siguiente.Dato;
+                        actual.Siguiente.Dato = temp;
+                        intercambio = true;
+                    }
+                    actual = actual.Siguiente;
+                }
+            } while (intercambio);
+        }
+        //Método 13 ordenamiento por selección
+        public void OrdenamientoSeleccion()
+        {
+            if (EstaVacia || _tope == 1)
+                return;
+            Nodo actual = _inicio;
+            while (actual != null)
+            {
+                Nodo minimo = actual;
+                Nodo siguiente = actual.Siguiente;
+                while (siguiente != null)
+                {
+                    if (siguiente.Dato < minimo.Dato)
+                    {
+                        minimo = siguiente;
+                    }
+                    siguiente = siguiente.Siguiente;
+                }
+                if (minimo != actual)
+                {
+                    int temp = actual.Dato;
+                    actual.Dato = minimo.Dato;
+                    minimo.Dato = temp;
+                }
+                actual = actual.Siguiente;
+            }
+        }
+        // Método 14 ordenamiento por inserción
+        public void OrdenamientoInsercion()
+        {
+            if (EstaVacia || _tope == 1)
+                return;
+
+            Nodo? ordenada = null;
+            Nodo? actual = _inicio;
+
+            while (actual != null)
+            {
+                Nodo? siguiente = actual.Siguiente;
+
+                if (ordenada == null || actual.Dato < ordenada.Dato)
+                {
+                    actual.Siguiente = ordenada;
+                    ordenada = actual;
+                }
+                else
+                {
+                    Nodo posicion = ordenada;
+
+                    while (posicion.Siguiente != null &&
+                           posicion.Siguiente.Dato <= actual.Dato)
+                    {
+                        posicion = posicion.Siguiente;
+                    }
+
+                    actual.Siguiente = posicion.Siguiente;
+                    posicion.Siguiente = actual;
+                }
+
+                actual = siguiente;
+            }
+
+            _inicio = ordenada!;
+
+            _fin = _inicio;
+
+            while (_fin.Siguiente != null)
+            {
+                _fin = _fin.Siguiente;
+            }
         }
     }
 }
