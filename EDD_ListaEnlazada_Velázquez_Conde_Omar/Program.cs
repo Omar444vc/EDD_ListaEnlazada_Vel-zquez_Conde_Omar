@@ -23,7 +23,10 @@ namespace ListaEnlazada.UI.Consola
                 Console.WriteLine("6. Llenar Aleatoriamente");
                 Console.WriteLine("7. Obtener Pares");
                 Console.WriteLine("8. Obtener Primos");
-                Console.WriteLine("9. Salir");
+                Console.WriteLine("9. Busqueda Secuencial");
+                Console.WriteLine("10. Busqueda Secuencial Mejorada");
+                Console.WriteLine("11. Buscar Todos");
+                Console.WriteLine("12. Salir");
                 Console.WriteLine("===================================");
 
                 Console.Write("\nSelecciona una opcion: ");
@@ -129,6 +132,73 @@ namespace ListaEnlazada.UI.Consola
                             break;
 
                         case "9":
+                            {
+                                Console.Write("Ingrese el numero que desea buscar: ");
+                                int dato = LeerEntero();
+
+                                Stopwatch swBusqueda = Stopwatch.StartNew();
+
+                                int posicion = lista.BusquedaSecuencial(dato);
+
+                                swBusqueda.Stop();
+
+                                if (posicion != -1)
+                                    Console.WriteLine("Numero encontrado en la posicion: " + posicion);
+                                else
+                                    Console.WriteLine("El numero no se encuentra en la lista.");
+
+                                MostrarTiempo(swBusqueda.Elapsed);
+                                break;
+                            }
+
+                        case "10":
+                            {
+                                Console.Write("Ingrese el numero que desea buscar: ");
+                                int dato = LeerEntero();
+
+                                long comparaciones;
+
+                                Stopwatch swMejorada = Stopwatch.StartNew();
+
+                                int posicion = lista.BusquedaSecuencialMejorada(dato, out comparaciones);
+
+                                swMejorada.Stop();
+
+                                if (posicion != -1)
+                                    Console.WriteLine("Numero encontrado en la posicion: " + posicion);
+                                else
+                                    Console.WriteLine("El numero no se encuentra en la lista.");
+
+                                Console.WriteLine("Comparaciones realizadas: " + comparaciones);
+
+                                MostrarTiempo(swMejorada.Elapsed);
+                                break;
+                            }
+
+                        case "11":
+                            {
+                                Console.Write("Ingrese el numero que desea buscar: ");
+                                int dato = LeerEntero();
+
+                                Stopwatch swTodos = Stopwatch.StartNew();
+
+                                MiListaEnlazada posiciones = lista.BuscarTodos(dato);
+
+                                swTodos.Stop();
+
+                                if (posiciones.EstaVacia)
+                                    Console.WriteLine("No se encontraron coincidencias.");
+                                else
+                                {
+                                    Console.WriteLine("Posiciones donde se encontro el numero:");
+                                    Console.WriteLine(posiciones);
+                                }
+
+                                MostrarTiempo(swTodos.Elapsed);
+                                break;
+                            }
+
+                        case "12":
                             salir = true;
                             Console.WriteLine("Goodbye =)");
                             break;
@@ -180,7 +250,7 @@ namespace ListaEnlazada.UI.Consola
                 $"Milisegundos: {tiempo.TotalMilliseconds:F6}");
 
             Console.WriteLine(
-                $"Nanosegundos estimados: {nanosegundos:F0}");
+                $"Nanosegundos: {nanosegundos:F0}");
 
             Console.WriteLine("===============================");
         }
