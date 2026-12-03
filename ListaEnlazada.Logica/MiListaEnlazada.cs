@@ -176,5 +176,68 @@ namespace ListaEnlazada.Logica
             return resultado.ToString();
         }
 
+        //Funcion para par
+        public bool EsPar(int num)
+        {
+            return num % 2 == 0;
+        }
+
+        //Función para primo 
+        private bool EsPrimo(int numero)
+        {
+            if (numero < 2)
+                return false;
+
+            for (int i = 2; i * i <= numero; i++)
+            {
+                if (numero % i == 0)
+                    return false;
+            }
+
+            return true;
+        }
+
+
+        //Metodo para pares
+
+        public MiListaEnlazada ObtenerPares()
+        {
+            MiListaEnlazada listaPares = new MiListaEnlazada();
+
+            Nodo actual = _inicio;
+
+            while (actual != null)
+            {
+                if (EsPar(actual.Dato))
+                {
+                    listaPares.Agregar(actual.Dato);
+                }
+
+                actual = actual.Siguiente;
+            }
+
+            return listaPares;
+        }
+
+        //metodo para primos 
+        public MiListaEnlazada ObtenerPrimos()
+        {
+            MiListaEnlazada listaPrimos = new MiListaEnlazada();
+
+            Nodo actual = _inicio;
+
+            while (actual != null)
+            {
+                if (EsPrimo(actual.Dato))
+                {
+                    listaPrimos.Agregar(actual.Dato);
+                }
+
+                actual = actual.Siguiente;
+            }
+
+            return listaPrimos;
+        }
+
     }
 }

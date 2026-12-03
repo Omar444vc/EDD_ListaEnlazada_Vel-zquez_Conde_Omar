@@ -1,5 +1,6 @@
 ﻿using System;
 using ListaEnlazada.Logica;
+using System.Diagnostics;
 
 namespace ListaEnlazada.UI.Consola
 {
@@ -20,9 +21,10 @@ namespace ListaEnlazada.UI.Consola
                 Console.WriteLine("4. Cambiar");
                 Console.WriteLine("5. Mostrar Lista");
                 Console.WriteLine("6. Llenar Aleatoriamente");
-                Console.WriteLine("7. Salir");
+                Console.WriteLine("7. Obtener Pares");
+                Console.WriteLine("8. Obtener Primos");
+                Console.WriteLine("9. Salir");
                 Console.WriteLine("===================================");
-       
 
                 Console.Write("\nSelecciona una opcion: ");
 
@@ -101,8 +103,34 @@ namespace ListaEnlazada.UI.Consola
                             break;
 
                         case "7":
+                            Stopwatch swPares = Stopwatch.StartNew();
+
+                            MiListaEnlazada pares = lista.ObtenerPares();
+
+                            swPares.Stop();
+
+                            Console.WriteLine("\nLista de numeros pares:");
+                            Console.WriteLine(pares);
+
+                            MostrarTiempo(swPares.Elapsed);
+                            break;
+
+                        case "8":
+                            Stopwatch swPrimos = Stopwatch.StartNew();
+
+                            MiListaEnlazada primos = lista.ObtenerPrimos();
+
+                            swPrimos.Stop();
+
+                            Console.WriteLine("\nLista de numeros primos:");
+                            Console.WriteLine(primos);
+
+                            MostrarTiempo(swPrimos.Elapsed);
+                            break;
+
+                        case "9":
                             salir = true;
-                            Console.WriteLine("Saliendo del programa...");
+                            Console.WriteLine("Goodbye =)");
                             break;
 
                         default:
@@ -133,6 +161,28 @@ namespace ListaEnlazada.UI.Consola
             }
 
             return numero;
+        }
+
+        static void MostrarTiempo(TimeSpan tiempo)
+        {
+            double nanosegundos =
+                tiempo.TotalMilliseconds * 1000000;
+
+            Console.WriteLine("\n===== TIEMPO DE EJECUCION =====");
+
+            Console.WriteLine(
+                $"Minutos: {tiempo.TotalMinutes:F6}");
+
+            Console.WriteLine(
+                $"Segundos: {tiempo.TotalSeconds:F6}");
+
+            Console.WriteLine(
+                $"Milisegundos: {tiempo.TotalMilliseconds:F6}");
+
+            Console.WriteLine(
+                $"Nanosegundos estimados: {nanosegundos:F0}");
+
+            Console.WriteLine("===============================");
         }
     }
 }
