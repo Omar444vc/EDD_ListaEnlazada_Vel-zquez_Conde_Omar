@@ -13,7 +13,6 @@ namespace ListaEnlazada.UI.Consola
 
             while (!salir)
             {
-
                 Console.WriteLine("======= MENU LISTA ENLAZADA =======");
                 Console.WriteLine("1. Agregar");
                 Console.WriteLine("2. Insertar");
@@ -29,7 +28,8 @@ namespace ListaEnlazada.UI.Consola
                 Console.WriteLine("12. Ordenamiento Burbuja");
                 Console.WriteLine("13. Ordenamiento Seleccion");
                 Console.WriteLine("14. Ordenamiento Insercion");
-                Console.WriteLine("15. Salir");
+                Console.WriteLine("15. Prueba con 500,000 datos");
+                Console.WriteLine("16. Salir");
                 Console.WriteLine("===================================");
 
 
@@ -110,6 +110,7 @@ namespace ListaEnlazada.UI.Consola
                             break;
 
                         case "7":
+                            var tiempo1 = DateTime.Now;
                             Stopwatch swPares = Stopwatch.StartNew();
 
                             MiListaEnlazada pares = lista.ObtenerPares();
@@ -118,11 +119,14 @@ namespace ListaEnlazada.UI.Consola
 
                             Console.WriteLine("\nLista de numeros pares:");
                             Console.WriteLine(pares);
+                            var tiempo2 = DateTime.Now;
+                            var restaTiempo = tiempo2 - tiempo1;
 
-                            MostrarTiempo(swPares.Elapsed);
+                            Console.WriteLine($"\nTiempo transcurrido:{restaTiempo.Minutes} minutos, {restaTiempo.Seconds} segundos, {restaTiempo.Milliseconds} milisegundos, {restaTiempo.Nanoseconds} nanosegundos ");
                             break;
 
                         case "8":
+                            var tiempo3 = DateTime.Now;
                             Stopwatch swPrimos = Stopwatch.StartNew();
 
                             MiListaEnlazada primos = lista.ObtenerPrimos();
@@ -131,14 +135,17 @@ namespace ListaEnlazada.UI.Consola
 
                             Console.WriteLine("\nLista de numeros primos:");
                             Console.WriteLine(primos);
+                            var tiempo4 = DateTime.Now;
+                            var restaTiempo2 = tiempo4 - tiempo3;
 
-                            MostrarTiempo(swPrimos.Elapsed);
+                            Console.WriteLine($"\nTiempo transcurrido:{restaTiempo2.Minutes} minutos, {restaTiempo2.Seconds} segundos, {restaTiempo2.Milliseconds} milisegundos, {restaTiempo2.Nanoseconds} nanosegundos ");
                             break;
 
                         case "9":
                             {
                                 Console.Write("Ingrese el numero que desea buscar: ");
                                 int dato = LeerEntero();
+                                var tiempo5 = DateTime.Now;
 
                                 Stopwatch swBusqueda = Stopwatch.StartNew();
 
@@ -150,8 +157,10 @@ namespace ListaEnlazada.UI.Consola
                                     Console.WriteLine("Numero encontrado en la posicion: " + posicion);
                                 else
                                     Console.WriteLine("El numero no se encuentra en la lista.");
+                                var tiempo6 = DateTime.Now;
+                                var restaTiempo3 = tiempo6 - tiempo5;
 
-                                MostrarTiempo(swBusqueda.Elapsed);
+                                Console.WriteLine($"\nTiempo transcurrido:{restaTiempo3.Minutes} minutos, {restaTiempo3.Seconds} segundos, {restaTiempo3.Milliseconds} milisegundos, {restaTiempo3.Nanoseconds} nanosegundos ");
                                 break;
                             }
 
@@ -159,6 +168,7 @@ namespace ListaEnlazada.UI.Consola
                             {
                                 Console.Write("Ingrese el numero que desea buscar: ");
                                 int dato = LeerEntero();
+                                var tiempo7 = DateTime.Now;
 
                                 long comparaciones;
 
@@ -174,8 +184,10 @@ namespace ListaEnlazada.UI.Consola
                                     Console.WriteLine("El numero no se encuentra en la lista.");
 
                                 Console.WriteLine("Comparaciones realizadas: " + comparaciones);
+                                var tiempo8 = DateTime.Now;
+                                var restaTiempo4 = tiempo8 - tiempo7;
 
-                                MostrarTiempo(swMejorada.Elapsed);
+                                Console.WriteLine($"\nTiempo transcurrido:{restaTiempo4.Minutes} minutos, {restaTiempo4.Seconds} segundos, {restaTiempo4.Milliseconds} milisegundos, {restaTiempo4.Nanoseconds} nanosegundos ");
                                 break;
                             }
 
@@ -183,7 +195,7 @@ namespace ListaEnlazada.UI.Consola
                             {
                                 Console.Write("Ingrese el numero que desea buscar: ");
                                 int dato = LeerEntero();
-
+                                var tiempo9 = DateTime.Now;
                                 Stopwatch swTodos = Stopwatch.StartNew();
 
                                 MiListaEnlazada posiciones = lista.BuscarTodos(dato);
@@ -197,8 +209,10 @@ namespace ListaEnlazada.UI.Consola
                                     Console.WriteLine("Posiciones donde se encontro el numero:");
                                     Console.WriteLine(posiciones);
                                 }
+                                var tiempo10 = DateTime.Now;
+                                var restaTiempo5 = tiempo10 - tiempo9;
 
-                                MostrarTiempo(swTodos.Elapsed);
+                                Console.WriteLine($"\nTiempo transcurrido:{restaTiempo5.Minutes} minutos, {restaTiempo5.Seconds} segundos, {restaTiempo5.Milliseconds} milisegundos, {restaTiempo5.Nanoseconds} nanosegundos ");
                                 break;
                             }
                         case "12":
@@ -207,24 +221,55 @@ namespace ListaEnlazada.UI.Consola
                                 lista,
                                 lista.OrdenamientoBurbuja);
                             break;
-
-                        // Commit 5: Ordenamiento por Seleccion
                         case "13":
                             EjecutarOrdenamiento(
                                 "Seleccion",
                                 lista,
                                 lista.OrdenamientoSeleccion);
                             break;
-
-                        // Commit 5: Ordenamiento por Insercion
                         case "14":
                             EjecutarOrdenamiento(
                                 "Insercion",
                                 lista,
                                 lista.OrdenamientoInsercion);
                             break;
-
                         case "15":
+                            var tiempo13 = DateTime.Now;
+                            lista.Llenar(500000, 1, 999999);
+                            Console.WriteLine("Registros generados: " + lista.Cantidad);
+                            Console.WriteLine(lista.ToString());
+                            var tiempo14 = DateTime.Now;
+                            var restaTiempo7 = tiempo14 - tiempo13;
+                            Console.WriteLine($"\nTiempo transcurrido:{restaTiempo7.Minutes} minutos, {restaTiempo7.Seconds} segundos, {restaTiempo7.Milliseconds} milisegundos, {restaTiempo7.Nanoseconds} nanosegundos ");
+                            Console.ReadKey();
+                            var tiempo15 = DateTime.Now;
+                            Stopwatch swPares2 = Stopwatch.StartNew();
+                            MiListaEnlazada pares2 = lista.ObtenerPares();
+                            swPares2.Stop();
+                            Console.WriteLine("\nLista de numeros pares:");
+                            Console.WriteLine(pares2);
+                            var tiempo16 = DateTime.Now;
+                            var restaTiempo8 = tiempo16 - tiempo15;
+                            Console.WriteLine($"\nTiempo transcurrido:{restaTiempo8.Minutes} minutos, {restaTiempo8.Seconds} segundos, {restaTiempo8.Milliseconds} milisegundos, {restaTiempo8.Nanoseconds} nanosegundos ");
+                            Console.ReadKey();
+                            var tiempo17 = DateTime.Now;
+                            Stopwatch swPrimos2 = Stopwatch.StartNew();
+                            MiListaEnlazada primos2 = lista.ObtenerPrimos();
+                            swPrimos2.Stop();
+                            Console.WriteLine("\nLista de numeros primos:");
+                            Console.WriteLine(primos2);
+                            var tiempo18 = DateTime.Now;
+                            var restaTiempo9 = tiempo18 - tiempo17;
+                            Console.WriteLine($"\nTiempo transcurrido:{restaTiempo9.Minutes} minutos, {restaTiempo9.Seconds} segundos, {restaTiempo9.Milliseconds} milisegundos, {restaTiempo9.Nanoseconds} nanosegundos ");
+
+                            Console.ReadKey();
+                            EjecutarOrdenamiento("Seleccion", lista, lista.OrdenamientoBurbuja);
+                            Console.ReadKey();
+                            EjecutarOrdenamiento("Seleccion", lista, lista.OrdenamientoSeleccion);
+                            Console.ReadKey();
+                            EjecutarOrdenamiento("Seleccion", lista, lista.OrdenamientoInsercion);
+                            break;
+                        case "16":
                             salir = true;
                             Console.WriteLine("Goodbye =)");
                             break;
@@ -253,7 +298,7 @@ namespace ListaEnlazada.UI.Consola
             Action algoritmo)
         {
             Console.WriteLine("\n===== ORDENAMIENTO " + nombre + " =====");
-
+            var tiempo11 = DateTime.Now;
             Console.WriteLine("\nLista antes de ordenar:");
             Console.WriteLine(lista);
 
@@ -265,8 +310,9 @@ namespace ListaEnlazada.UI.Consola
 
             Console.WriteLine("\nLista despues de ordenar:");
             Console.WriteLine(lista);
-
-            MostrarTiempo(sw.Elapsed);
+            var tiempo12 = DateTime.Now;
+            var restaTiempo6 = tiempo12 - tiempo11;
+            Console.WriteLine($"\nTiempo transcurrido:{restaTiempo6.Minutes} minutos, {restaTiempo6.Seconds} segundos, {restaTiempo6.Milliseconds} milisegundos, {restaTiempo6.Nanoseconds} nanosegundos ");
         }
         static int LeerEntero()
         {
@@ -279,14 +325,6 @@ namespace ListaEnlazada.UI.Consola
 
             return numero;
         }
-        static void MostrarTiempo(TimeSpan tiempo)
-        {
-            double nanosegundos =
-                tiempo.TotalMilliseconds * 1000000;
 
-            Console.WriteLine("\n===== TIEMPO DE EJECUCION =====");
-            Console.Write($"Minutos: {tiempo.TotalMinutes:F6}, Segundos: {tiempo.TotalSeconds:F6}, Milisegundos: {tiempo.TotalMilliseconds:F6}, Nanosegundos: {nanosegundos:F0}");
-            Console.WriteLine("\n===============================");
-        }
     }
 }
